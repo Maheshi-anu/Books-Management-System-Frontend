@@ -1,4 +1,4 @@
-## 🔑 Key Highlights
+## Key Highlights
 
 - Built a **responsive Angular web application** to manage a book collection.
 - Integrated with an **ASP.NET Core REST API** to perform full **CRUD operations**.
@@ -11,7 +11,7 @@
 
 ---
 
-## 📚 Functional Capabilities
+## Functional Capabilities
 
 - View all books in a structured table
 - Add new books with validation
@@ -21,7 +21,7 @@
 
 ---
 
-## ⚙️ Technical Implementation
+## Technical Implementation
 
 - Component-based Angular architecture
 - Service layer for API communication
@@ -31,7 +31,7 @@
 
 ---
 
-## 🧩 Development Focus
+## Development Focus
 
 - Clean and organized project structure
 - Separation of concerns (Components, Services, Models)
