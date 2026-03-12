@@ -1,0 +1,43 @@
+<div class="book-list-container">
+    <h2>Books Collection</h2>
+
+    <div *ngIf="books.length === 0" class="no-books">
+        <p>No books found. Start by adding a new book!</p>
+    </div>
+
+    <div *ngIf="books.length > 0" class="table-responsive">
+        <table class="books-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Author</th>
+                    <th>ISBN</th>
+                    <th>Publication Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let book of books" class="book-row">
+                    <td class="id-cell">{{ book.id }}</td>
+                    <td class="title-cell">{{ book.title }}</td>
+                    <td class="author-cell">{{ book.author }}</td>
+                    <td class="isbn-cell">{{ book.isbn }}</td>
+                    <td class="date-cell">{{ formatDate(book.publicationDate) }}</td>
+                    <td class="actions-cell">
+                        <button class="btn btn-sm btn-primary" (click)="onEdit(book)">
+                            Edit
+                        </button>
+                        <button class="btn btn-sm btn-danger" (click)="onDelete(book)">
+                            Delete
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div *ngIf="books.length > 0" class="book-count">
+        Total Books: <strong>{{ books.length }}</strong>
+    </div>
+</div>

@@ -1,0 +1,35 @@
+<div class="container">
+    <header class="header">
+        <h1>{{ title }}</h1>
+        <p class="subtitle">Manage your book collection</p>
+    </header>
+
+    <div *ngIf="error" class="error-message">
+        <strong>Error:</strong> {{ error }}
+        <button class="close-btn" (click)="dismissError()">×</button>
+    </div>
+
+    <div *ngIf="loading" class="loading">
+        <p>Loading books...</p>
+    </div>
+
+    <div *ngIf="!loading" class="content">
+        <div *ngIf="!isAddingBook && !isEditingBook" class="action-buttons">
+            <button class="btn btn-primary" (click)="startAddingBook()">
+                + Add New Book
+            </button>
+        </div>
+
+        <app-add-book *ngIf="isAddingBook" (bookAdded)="onBookAdded($event)" (error)="onAddError($event)"
+            (cancelled)="cancelAddEdit()">
+        </app-add-book>
+
+        <app-edit-book *ngIf="isEditingBook && selectedBook" [book]="selectedBook" (bookUpdated)="onBookUpdated($event)"
+            (error)="onEditError($event)" (cancelled)="cancelAddEdit()">
+        </app-edit-book>
+
+        <app-book-list *ngIf="!isAddingBook && !isEditingBook" [books]="books" (edit)="startEditingBook($event)"
+            (delete)="deleteBook($event)">
+        </app-book-list>
+    </div>
+</div>
